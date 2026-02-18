@@ -101,10 +101,14 @@ class LoggingStatLogger(StatLoggerBase):
         self.last_scheduler_stats = SchedulerStats()
 
         # Caching metrics. This cannot be reset.
-        # TODO: Make the interval configurable.
-        self.prefix_caching_metrics = CachingMetrics()
-        self.connector_prefix_caching_metrics = CachingMetrics()
-        self.mm_caching_metrics = CachingMetrics()
+        cache_metrics_max_requests = (
+            vllm_config.observability_config.cache_metrics_max_requests
+        )
+        self.prefix_caching_metrics = CachingMetrics(cache_metrics_max_requests)
+        self.connector_prefix_caching_metrics = CachingMetrics(
+            cache_metrics_max_requests
+        )
+        self.mm_caching_metrics = CachingMetrics(cache_metrics_max_requests)
 
         self.spec_decoding_logging = SpecDecodingLogging()
         kv_transfer_config = self.vllm_config.kv_transfer_config

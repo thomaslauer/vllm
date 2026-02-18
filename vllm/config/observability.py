@@ -76,6 +76,12 @@ class ObservabilityConfig:
     This includes number of context/generation requests and tokens
     and the elapsed cpu time for the iteration."""
 
+    cache_metrics_max_requests: int = Field(default=1000, gt=0)
+    """The number of most recent requests to aggregate when computing cache
+    hit rate metrics (prefix cache, multi-modal cache). A larger value gives
+    a smoother long-term average while a smaller value tracks recent behaviour
+    more closely."""
+
     @cached_property
     def collect_model_forward_time(self) -> bool:
         """Whether to collect model forward time for the request."""
